@@ -1,144 +1,66 @@
-# 🚀 Portable MC Launcher by Ambry
+# Minecraft Launcher Portable
 
-## 🔥 Overview
+A small Windows batch script that downloads the official Minecraft launcher into a folder and keeps the game data beside it, for players who want Minecraft on a USB drive or in one movable folder.
 
-This batch script enables you to run Minecraft portably on any Windows PC. It automates the setup by creating required directories, checking for the Minecraft launcher, and downloading it via PowerShell if necessary. Enjoy a hassle-free and portable Minecraft experience without a full installation!
+[![License: MIT](https://img.shields.io/github/license/kubaam/Minecraft-Launcher-Portable)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/kubaam/Minecraft-Launcher-Portable)](https://github.com/kubaam/Minecraft-Launcher-Portable/stargazers)
 
-## 🛠 Features
+## Quick start
 
-- **Automated Setup**: Creates necessary directories for Minecraft data storage.
-- **Launcher Verification & Download**: Checks if the Minecraft launcher exists and downloads it automatically if missing.
-- **Portable Execution**: Launches Minecraft in a portable environment, keeping your data self-contained.
-- **User-Friendly Interface**: Displays clear messages and prompts for a smooth user experience.
-
-## 📦 Requirements
-
-- **Operating System**: Windows (tested on Windows 10 and 11)
-- **PowerShell**: Pre-installed on most Windows systems
-- **Internet Connection**: Required for the initial launcher download
-
-## ⚙️ Setup
-
-1. Clone this repository or download the batch script file.
-2. Place the script in your desired portable folder.
-3. Ensure you have an active internet connection for the launcher download.
-4. Double-click the `.bat` file to run the script.
-
-## 🏃‍♂️ How to Run
-
-When you run the script, it will:
-
-- Create the necessary directories for Minecraft data.
-- Check if `Minecraft.exe` exists; if not, prompt you to download it.
-- Launch Minecraft in portable mode after setup.
-
-Below is a snippet of the script for reference:
-
-```batch
-@echo off
-title Portable MC Launcher by Ambry
-cls
-
-:: Create required directories if they don't exist
-if not exist "%CD%\GameData\AppData\.minecraft" (
-    echo [INFO] Creating directory: %CD%\GameData\AppData\.minecraft
-    mkdir "%CD%\GameData\AppData\.minecraft"
-) else (
-    echo [INFO] Directory exists: %CD%\GameData\AppData\.minecraft
-)
-...
+```bat
+git clone https://github.com/kubaam/Minecraft-Launcher-Portable.git
+cd Minecraft-Launcher-Portable
+.\Minecraft-Launcher-Portable.bat
 ```
 
-## 💾 Data Management
+No Git? Use **Code > Download ZIP**, extract it, and double-click `Minecraft-Launcher-Portable.bat`.
 
-The script organizes your data into two primary directories:
-- **GameData\AppData\.minecraft**: Stores Minecraft configuration and game data.
-- **GameData\Minecraft**: Contains the Minecraft launcher executable.
+Press **Y** to download the launcher, then **Y** again to start it. You need your own Minecraft account.
 
-## 📈 Why Use This?
+## What it does
 
-- **Portability**: Easily run Minecraft on different PCs without installation.
-- **Automation**: Simplifies the process of setting up Minecraft by handling directory creation and launcher downloads automatically.
-- **Efficiency**: Focus on playing, while the script takes care of the setup.
+- Creates the `GameData` folders if they are missing.
+- Offers to download `Minecraft.exe` from Mojang's server (`launcher.mojang.com`) if it is not there yet.
+- Asks before it launches, then starts the launcher with `--workDir` set to the portable data folder.
 
-## 🚨 Important Notes
+The script itself does not change the registry or ask for administrator rights.
 
-- **Disclaimer**: This script is for personal use. Always comply with Minecraft's terms of service and verify any downloaded files before running them.
-- Use this tool responsibly and in trusted environments.
+## Folder layout
 
-## 📢 Contact
+```
+your-folder\
+  Minecraft-Launcher-Portable.bat
+  GameData\
+    Minecraft\Minecraft.exe      the launcher
+    AppData\.minecraft\          game data folder passed to the launcher
+```
 
-For issues or questions, please open an issue on [GitHub](https://github.com/ambry) or reach out on [Twitter](https://twitter.com/ambry).
+- **Move to another PC:** close Minecraft and copy the whole folder.
+- **Back up:** copy `GameData\AppData\.minecraft`.
+- **Download the launcher again:** delete `GameData\Minecraft\Minecraft.exe` and run the script.
 
----
+## Requirements
 
-Happy Gaming! ✨
+- Windows with PowerShell, which Windows 10 and 11 include
+- An internet connection for the first download, and for the files the launcher itself fetches
 
+## Limits
 
-<!--
-- Portable MC Launcher
-- Portable Minecraft Launcher
-- Minecraft Portable Launcher
-- Minecraft Batch Script
-- Portable Gaming Launcher
-- Automated Minecraft Setup
-- Lightweight Minecraft Launcher
-- Minecraft Launcher Automation
-- Hassle-Free Minecraft Launcher
-- Minecraft Launcher Download
-- Windows Minecraft Launcher
-- Self-Contained Minecraft Launcher
-- Portable MC Launcher by Ambry
-- Minecraft Batch Launcher
-- Minecraft Portable Setup
-- Automated Minecraft Launcher Script
-- Portable Gaming Experience
-- Offline Minecraft Launcher
-- Portable Minecraft Execution
-- Portable Minecraft Gaming
-- Minecraft Launcher Manager
-- Minecraft Launcher Utility
-- Minecraft Setup Automation
-- Portable Minecraft Edition
-- Minecraft Launcher for Windows
-- Automated Minecraft Download
-- Minecraft PowerShell Launcher
-- Portable Minecraft Environment
-- Portable Game Launcher
-- Minecraft Portable Installation
-- Minecraft Launcher Automation Tool
-- Portable Minecraft Gaming Tool
-- Lightweight MC Launcher
-- Portable Game Manager
-- Minecraft Setup Script
-- Self-Updating Minecraft Launcher
-- Minecraft Portable Client
-- Automated Minecraft Installer
-- Minecraft Launcher Batch File
-- Ambry Minecraft Launcher
-- Portable Minecraft Gaming Experience
-- Customizable Minecraft Launcher
-- Portable Minecraft Executor
-- Cross-Platform Minecraft Launcher
-- Portable Minecraft with Data Preservation
-- Portable Minecraft Play
-- Minecraft Launcher with Auto-Download
-- Efficient Minecraft Launcher
-- Portable Minecraft Bootloader
-- High-Performance Portable Minecraft Launcher
-- Minecraft Portable Play Script
-- Modular Minecraft Launcher
-- Easy Portable Minecraft Setup
-- Quick Minecraft Launcher Setup
-- Portable Minecraft Experience
-- Secure Portable Minecraft Launcher
-- Optimized Portable Minecraft Launcher
-- Standalone Minecraft Launcher
-- Automated Minecraft Environment Setup
-- Portable MC Gaming Utility
-- Custom MC Launcher Script
-- Ambry's Portable Minecraft Tool
-- Rapid Minecraft Launcher Deployment
-- Seamless Portable Minecraft Launcher
-- Portable Gaming Utility for Minecraft
--->
+- `GameData` is created in the current directory. Double-clicking uses the script's own folder; from a terminal, `cd` to that folder first.
+- Only the game folder is redirected. Anything the launcher or Windows stores elsewhere, such as in your user profile, stays on that PC.
+- The script does not check a checksum or signature for the downloaded file.
+- It does not import an existing `%APPDATA%\.minecraft` folder. To bring your worlds, copy its `saves` folder into `GameData\AppData\.minecraft`.
+
+## Troubleshooting
+
+**The window closes immediately.** Check the folder path for parentheses, such as `Minecraft (1)`. They break the script. Rename the folder and try again.
+
+**"Download failed".** Check your connection, and make sure the folder is writable and its path has no apostrophe. You can also save [Minecraft.exe](https://launcher.mojang.com/download/Minecraft.exe) into `GameData\Minecraft` yourself.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+## License
+
+[MIT](LICENSE). This is an unofficial project, not affiliated with Mojang or Microsoft. Minecraft's own terms apply to the game and its launcher.
